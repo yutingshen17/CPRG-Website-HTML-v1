@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinese Palace Group | A Shared Vision of Contemporary Hospitality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16110C;
+  --ink-2:#1F1810;
+  --paper:#F2EBDC;
+  --paper-2:#EAE1CD;
+  --maroon:#8E1F14;
+  --red-bright:#B33321;
+  --gold:#C6A15B;
+  --gold-soft:#A78A52;
+  --cream:#EDE3D0;
+  --cream-dim:#BBAD93;
+  --body-dark:#564A38;
+  --muted:#8A7C66;
+  --hairline:rgba(198,161,91,.22);
+  --hairline-dark:rgba(22,17,12,.18);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Jost',sans-serif;
+  --zh:'Noto Serif SC',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--maroon);color:var(--cream)}
+.grain::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:84px;
+  background:linear-gradient(to bottom, rgba(22,17,12,.93), rgba(22,17,12,.8));
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--hairline);
+}
+.nav-logo{display:flex;align-items:center;gap:14px;cursor:pointer}
+.nav-seal{
+  width:42px;height:42px;border:1.5px solid var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--zh);font-size:19px;font-weight:600;color:var(--gold);
+}
+.nav-wordmark{display:flex;flex-direction:column;line-height:1.15}
+.nav-wordmark b{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.16em;text-transform:uppercase}
+.nav-wordmark span{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{
+  font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;
+  color:var(--cream-dim);padding:6px 0;position:relative;transition:color .3s;cursor:pointer;
+}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .35s}
+.nav-links a:hover,.nav-links a.active{color:var(--cream)}
+.nav-links a.active::after{width:100%}
+.nav-cta{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  border:1px solid var(--gold);color:var(--gold);padding:11px 22px;
+  transition:all .3s;cursor:pointer;background:transparent;font-family:var(--sans);
+}
+.nav-cta:hover{background:var(--gold);color:var(--ink)}
+.nav-burger{display:none;background:none;border:none;color:var(--cream);font-size:24px;cursor:pointer}
+
+/* ---------- page system ---------- */
+.page{display:none;animation:pageIn .6s ease both}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- shared ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+.eyebrow{
+  display:flex;align-items:center;gap:12px;
+  font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);font-weight:400;
+}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--maroon);border-radius:1px;flex:none}
+.h-display{font-family:var(--serif);font-weight:400;line-height:1.06}
+.section{padding:110px 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px}
+.section-head h2{font-size:clamp(36px,4.4vw,58px)}
+.section-head p{max-width:380px;color:var(--cream-dim);font-size:15px}
+.light{background:var(--paper);color:var(--ink)}
+.light .eyebrow{color:var(--maroon)}
+.light .section-head p{color:var(--body-dark)}
+.btn{
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;
+  padding:16px 34px;cursor:pointer;transition:all .3s;border:1px solid transparent;
+}
+.btn-solid{background:var(--maroon);color:var(--cream)}
+.btn-solid:hover{background:var(--red-bright)}
+.btn-ghost{border-color:var(--hairline);color:var(--cream);background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;padding:150px 0 80px;
+  background:
+    radial-gradient(1200px 640px at 76% 14%, rgba(142,31,20,.26), transparent 62%),
+    radial-gradient(820px 720px at 6% 92%, rgba(198,161,91,.08), transparent 60%),
+    var(--ink);
+}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,98px);max-width:14ch;color:var(--cream)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{margin-top:34px;max-width:520px;color:var(--cream-dim);font-size:16.5px}
+.hero-actions{display:flex;gap:18px;margin-top:48px;flex-wrap:wrap}
+.hero-vertical{display:flex;flex-direction:column;align-items:center;gap:26px;border-left:1px solid var(--hairline);padding-left:40px}
+.v-text{writing-mode:vertical-rl;font-family:var(--zh);font-size:23px;letter-spacing:.55em;color:var(--gold-soft)}
+.seal-round{
+  width:84px;height:84px;border:2px solid var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--zh);font-size:30px;font-weight:600;color:var(--gold);
+  box-shadow:0 14px 44px rgba(142,31,20,.35);
+}
+.hero-photo-note{position:absolute;top:104px;right:48px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(237,227,208,.3);border:1px dashed rgba(237,227,208,.18);padding:6px 10px}
+.hero-stats{margin-top:96px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hairline)}
+.stat{padding:34px 28px 0;border-left:1px solid var(--hairline)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat b{font-family:var(--serif);font-weight:400;font-size:52px;color:var(--cream);display:block;line-height:1}
+.stat b i{font-style:normal;color:var(--gold);font-size:30px}
+.stat span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:block;margin-top:10px}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);overflow:hidden;padding:22px 0;background:var(--ink-2)}
+.marquee-track{display:flex;gap:70px;white-space:nowrap;animation:slide 40s linear infinite;width:max-content}
+.marquee-track span{font-family:var(--serif);font-size:19px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
+.marquee-track i{color:var(--red-bright);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- portfolio ladder (signature) ---------- */
+.ladder{display:flex;flex-direction:column;gap:14px;counter-reset:tier}
+.rung{
+  display:grid;grid-template-columns:200px 1fr auto;gap:34px;align-items:center;
+  border:1px solid var(--hairline-dark);background:#fff;
+  padding:30px 38px;cursor:pointer;transition:all .35s;position:relative;
+}
+.rung:hover{border-color:var(--maroon);transform:translateX(8px)}
+.rung .tier-label{font-family:var(--serif);font-style:italic;font-weight:600;font-size:21px;color:var(--maroon)}
+.rung .tier-label small{display:block;font-family:var(--sans);font-style:normal;font-weight:400;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.rung .tier-brands{font-size:14.5px;color:var(--body-dark)}
+.rung .tier-brands b{font-weight:500;color:var(--ink)}
+.rung .go{font-size:20px;color:var(--gold-soft);transition:transform .3s}
+.rung:hover .go{transform:translateX(5px);color:var(--maroon)}
+.rung:nth-child(1){width:100%}
+.rung:nth-child(2){width:97%}
+.rung:nth-child(3){width:94%}
+.rung:nth-child(4){width:91%}
+.rung:nth-child(5){width:88%}
+.rung:nth-child(6){width:85%}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline)}
+.pillar{background:var(--ink-2);padding:46px 38px;min-height:280px;display:flex;flex-direction:column}
+.pillar .zh{font-family:var(--zh);font-size:40px;color:var(--gold);font-weight:600}
+.pillar h4{font-family:var(--serif);font-size:25px;font-weight:500;margin:auto 0 12px;padding-top:42px}
+.pillar p{font-size:13.5px;color:var(--cream-dim)}
+
+/* ---------- timeline ---------- */
+.timeline{display:flex;overflow-x:auto;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--maroon) transparent}
+.t-item{flex:0 0 270px;border-left:1px solid var(--hairline-dark);padding:0 28px 8px}
+.t-item b{font-family:var(--serif);font-size:44px;font-weight:500;color:var(--maroon);display:block;line-height:1}
+.t-item h4{font-family:var(--serif);font-size:21px;font-weight:600;margin:16px 0 8px;color:var(--ink)}
+.t-item p{font-size:13.5px;color:var(--body-dark)}
+.t-zh{font-family:var(--zh);font-size:13px;color:var(--gold-soft);letter-spacing:.3em;display:block;margin-top:6px}
+
+/* ---------- brand tier sections ---------- */
+.tier-section{padding:80px 0;border-top:1px solid var(--hairline-dark)}
+.tier-section:first-of-type{border-top:none}
+.tier-head{display:flex;align-items:baseline;gap:22px;margin-bottom:46px}
+.tier-head h3{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(26px,3vw,36px);color:var(--maroon)}
+.tier-head span{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.tier-head::after{content:"";flex:1;height:1px;background:var(--hairline-dark)}
+.brand-row{
+  display:grid;grid-template-columns:120px 1fr 320px;gap:44px;align-items:start;
+  background:#fff;border:1px solid var(--hairline-dark);padding:44px;margin-bottom:18px;
+  transition:border-color .35s;
+}
+.brand-row:hover{border-color:var(--gold-soft)}
+.brand-glyph{
+  width:120px;height:120px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--ink),var(--ink-2));
+  font-family:var(--zh);font-size:58px;font-weight:600;color:var(--gold);position:relative;
+}
+.brand-glyph small{position:absolute;bottom:6px;font-size:7.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,227,208,.35);font-family:var(--sans)}
+.brand-main h3{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--ink);line-height:1.1}
+.brand-main .tagline{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--maroon);margin-top:4px}
+.brand-main .badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
+.badge{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--hairline-dark);color:var(--body-dark);padding:5px 11px}
+.badge.hot{border-color:var(--maroon);color:var(--maroon)}
+.brand-main p{font-size:14px;color:var(--body-dark);max-width:56ch}
+.brand-side h5{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--maroon);margin-bottom:12px;font-weight:500}
+.brand-side ul{list-style:none;margin-bottom:24px}
+.brand-side li{font-size:13.5px;color:var(--body-dark);padding:7px 0;border-bottom:1px solid var(--hairline-dark)}
+.brand-side li:last-child{border-bottom:none}
+.loc-toggle{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--maroon);cursor:pointer;background:none;border:none;font-family:var(--sans);padding:0}
+.loc-toggle:hover{text-decoration:underline}
+.loc-list{display:none;margin-top:12px}
+.loc-list.open{display:block}
+
+/* ---------- founder ---------- */
+.founder{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.founder-portrait{
+  aspect-ratio:1/1.15;display:flex;align-items:center;justify-content:center;position:relative;
+  background:linear-gradient(160deg,var(--ink),var(--ink-2));border:1px solid var(--hairline);
+}
+.founder-portrait b{font-family:var(--serif);font-size:80px;font-weight:400;color:var(--gold)}
+.founder-portrait span{position:absolute;bottom:16px;left:16px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,227,208,.32);border:1px dashed rgba(237,227,208,.2);padding:5px 9px}
+.founder blockquote{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-style:italic;line-height:1.4;color:var(--cream)}
+.founder .who{margin-top:26px}
+.founder .who b{font-family:var(--serif);font-size:20px;font-weight:600;display:block}
+.founder .who span{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.founder p{font-size:14.5px;color:var(--cream-dim);margin-top:22px;max-width:56ch}
+
+/* ---------- careers / contact ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+.field input,.field select,.field textarea{
+  width:100%;background:transparent;border:1px solid var(--hairline);color:var(--cream);
+  font-family:var(--sans);font-size:14.5px;font-weight:300;padding:15px 16px;outline:none;transition:border .3s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field select option{background:var(--ink)}
+.contact-line{display:flex;gap:20px;padding:24px 0;border-top:1px solid var(--hairline);align-items:baseline}
+.contact-line b{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);min-width:130px;font-weight:400}
+.contact-line span{font-size:15px;color:var(--cream-dim)}
+.role{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-top:1px solid var(--hairline);transition:padding .3s;cursor:pointer}
+.role:hover{padding-left:10px}
+.role h4{font-family:var(--serif);font-size:24px;font-weight:500}
+.role span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.role .go{color:var(--gold);font-size:20px}
+.craft-list{margin-top:36px}
+.craft-list div{display:flex;gap:22px;padding:20px 0;border-top:1px solid var(--hairline);align-items:baseline}
+.craft-list b{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--gold);min-width:30px}
+.craft-list span{color:var(--cream-dim);font-size:14.5px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--hairline);background:var(--ink-2);padding:70px 0 36px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px}
+.f-grid h5{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:400}
+.f-grid ul{list-style:none}
+.f-grid li{margin-bottom:11px}
+.f-grid li a{font-size:13.5px;color:var(--cream-dim);transition:color .3s;cursor:pointer}
+.f-grid li a:hover{color:var(--cream)}
+.f-bottom{display:flex;justify-content:space-between;gap:20px;margin-top:60px;padding-top:26px;border-top:1px solid var(--hairline);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- page heroes ---------- */
+.page-hero{padding:190px 0 80px;background:radial-gradient(900px 420px at 85% 0%, rgba(142,31,20,.2), transparent 60%), var(--ink)}
+.page-hero h1{font-size:clamp(44px,6vw,84px)}
+.page-hero p{max-width:560px;color:var(--cream-dim);margin-top:24px;font-size:16px}
+
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+  .pillars{grid-template-columns:1fr}
+  .founder,.split{grid-template-columns:1fr;gap:50px}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr);row-gap:40px}
+  .stat:nth-child(3){border-left:none;padding-left:0}
+  .brand-row{grid-template-columns:90px 1fr;gap:30px}
+  .brand-glyph{width:90px;height:90px;font-size:44px}
+  .brand-side{grid-column:1/-1}
+  .rung{grid-template-columns:1fr;gap:12px;width:100%!important}
+}
+@media(max-width:760px){
+  .wrap{padding:0 24px}
+  .nav{padding:0 24px;height:72px}
+  .nav-links,.nav-cta{display:none}
+  .nav-burger{display:block}
+  .nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--ink);padding:30px 24px;gap:22px;border-bottom:1px solid var(--hairline)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-vertical,.hero-photo-note{display:none}
+  .section{padding:72px 0}
+  .section-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:40px}
+  .f-grid{grid-template-columns:1fr}
+  .f-bottom{flex-direction:column}
+  .brand-row{grid-template-columns:1fr;padding:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="grain">
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-logo" onclick="go('home')">
+    <div class="nav-seal">宮</div>
+    <div class="nav-wordmark"><b>Chinese Palace Group</b><span>Est. 1980 · Dubai</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a data-page="home" class="active" onclick="go('home')">Home</a></li>
+    <li><a data-page="brands" onclick="go('brands')">Brands</a></li>
+    <li><a data-page="about" onclick="go('about')">Our Story</a></li>
+    <li><a data-page="careers" onclick="go('careers')">Careers</a></li>
+    <li><a data-page="contact" onclick="go('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="go('contact')">Partner With Us</button>
+  <button class="nav-burger" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</nav>
+
+<!-- ============ HOME ============ -->
+<main class="page active" id="page-home">
+
+  <section class="hero">
+    <span class="hero-photo-note">Hero photography · Summer Palace dining hall</span>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">A Shared Vision of Contemporary Hospitality</div>
+          <h1 class="h-display" style="margin-top:28px">A custodian of <em>experiences.</em></h1>
+          <p class="hero-sub">Building places people return to, time and again. Since opening Dubai's first Chinese banquet restaurant in 1980, Chinese Palace Group has grown through long-term thinking, cultural understanding, and excellent execution.</p>
+          <div class="hero-actions">
+            <button class="btn btn-solid" onclick="go('brands')">Explore the Portfolio</button>
+            <button class="btn btn-ghost" onclick="go('about')">Our Story Since 1980</button>
+          </div>
+        </div>
+        <div class="hero-vertical">
+          <span class="v-text">四十五年傳承</span>
+          <div class="seal-round">宮</div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>45<i>+</i></b><span>Years in the UAE</span></div>
+        <div class="stat"><b>14</b><span>Active Concepts</span></div>
+        <div class="stat"><b>60<i>+</i></b><span>Locations</span></div>
+        <div class="stat"><b>6</b><span>Dining Tiers</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Summer Palace <i>·</i></span><span>Din Tai Fung <i>·</i></span><span>Gyu-Kaku <i>·</i></span><span>Han Shi Fu <i>·</i></span><span>Bamboo Bistro <i>·</i></span><span>Chinese Palace <i>·</i></span><span>Panda Chinese <i>·</i></span><span>Umami <i>·</i></span><span>Koryo <i>·</i></span><span>Gyu Boss <i>·</i></span><span>Tiger Sugar <i>·</i></span>
+      <span>Summer Palace <i>·</i></span><span>Din Tai Fung <i>·</i></span><span>Gyu-Kaku <i>·</i></span><span>Han Shi Fu <i>·</i></span><span>Bamboo Bistro <i>·</i></span><span>Chinese Palace <i>·</i></span><span>Panda Chinese <i>·</i></span><span>Umami <i>·</i></span><span>Koryo <i>·</i></span><span>Gyu Boss <i>·</i></span><span>Tiger Sugar <i>·</i></span>
+    </div>
+  </div>
+
+  <!-- Portfolio ladder: the signature element -->
+  <section class="section light">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">A Thoughtfully Curated Portfolio</div>
+          <h2 class="h-display" style="margin-top:18px">Built with intention.</h2>
+        </div>
+        <p>A carefully balanced ecosystem, from refined fine dining to approachable everyday experiences. Each brand distinct, all aligned by shared values.</p>
+      </div>
+      <div class="ladder">
+        <div class="rung" onclick="go('brands','fine')">
+          <div class="tier-label">Fine Dining<small>The Pinnacle</small></div>
+          <div class="tier-brands"><b>Summer Palace by Le Palais</b> · Taiwan's three Michelin star legacy arrives on Saadiyat, 2026</div>
+          <span class="go">→</span>
+        </div>
+        <div class="rung" onclick="go('brands','premium')">
+          <div class="tier-label">Premium Casual<small>Licensed</small></div>
+          <div class="tier-brands"><b>Din Tai Fung Bluewaters</b> · <b>Gyu-Kaku Bistro &amp; Grill</b> · <b>Han Shi Fu</b></div>
+          <span class="go">→</span>
+        </div>
+        <div class="rung" onclick="go('brands','casual')">
+          <div class="tier-label">Casual Dining<small>Trusted Icons</small></div>
+          <div class="tier-brands"><b>Din Tai Fung</b> · <b>Gyu-Kaku Japanese BBQ</b></div>
+          <span class="go">→</span>
+        </div>
+        <div class="rung" onclick="go('brands','fast')">
+          <div class="tier-label">Fast Casual<small>Built Your Way</small></div>
+          <div class="tier-brands"><b>Bamboo Bistro</b> · Modern Asian comfort around the Match-Box</div>
+          <span class="go">→</span>
+        </div>
+        <div class="rung" onclick="go('brands','qsr')">
+          <div class="tier-label">Quick Service<small>Everyday Favourites</small></div>
+          <div class="tier-brands"><b>Chinese Palace</b> · <b>Panda Chinese</b> · <b>Umami</b> · <b>Koryo</b> · <b>Gyu Boss</b></div>
+          <span class="go">→</span>
+        </div>
+        <div class="rung" onclick="go('brands','boba')">
+          <div class="tier-label">Boba Tea Café<small>Sweet Finish</small></div>
+          <div class="tier-brands"><b>Tiger Sugar</b> · Home of the original brown sugar boba</div>
+          <span class="go">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared values -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Shared Values</div>
+          <h2 class="h-display" style="margin-top:18px">Distinct brands.<br>One discipline.</h2>
+        </div>
+        <p>Our focus is not rapid expansion, but hospitality that remains relevant, trusted, and commercially sound over time.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><span class="zh">藝</span><h4>Craft</h4><p>From hand folded xiao long bao to slow cooked brown sugar syrup, everything begins with the work of skilled hands.</p></div>
+        <div class="pillar"><span class="zh">恆</span><h4>Consistency</h4><p>Standards upheld over decades, not seasons. The same dish, the same welcome, at every location, every day.</p></div>
+        <div class="pillar"><span class="zh">敬</span><h4>Cultural Respect</h4><p>Each cuisine honoured on its own terms, guided by cultural understanding between East Asia and the Middle East.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="section" style="background:var(--ink-2)">
+    <div class="wrap founder">
+      <div class="founder-portrait"><b>SH</b><span>Portrait photography</span></div>
+      <div>
+        <div class="eyebrow">Leadership</div>
+        <blockquote style="margin-top:26px">"Solid, humble, and enduring — creating value for guests, partners, and people alike."</blockquote>
+        <div class="who"><b>Simon Han</b><span>Owner &amp; Chief Executive Officer</span></div>
+        <p>Leading Chinese Palace Group since 2010, Simon Han has transformed a single cuisine legacy business into a diversified, multi brand hospitality group, introducing Summer Palace, Din Tai Fung, Gyu-Kaku, and Tiger Sugar to the Middle East while developing homegrown concepts including Han Shi Fu, Bamboo Bistro, Umami, and Koryo. Trained at Le Cordon Bleu, with an MBA from Pepperdine University.</p>
+        <div style="margin-top:34px"><button class="btn btn-ghost" onclick="go('about')">Read Our Full Story</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section light" style="padding-bottom:130px">
+    <div class="wrap" style="text-align:center">
+      <div class="eyebrow" style="justify-content:center">A Shared Future</div>
+      <h2 class="h-display" style="margin-top:18px;font-size:clamp(36px,4.6vw,60px);color:var(--ink)">We look forward to shaping something meaningful together.</h2>
+      <p style="max-width:480px;margin:20px auto 40px;color:var(--body-dark)">Partnerships, leasing, careers or press, one conversation starts it all.</p>
+      <button class="btn btn-solid" onclick="go('contact')">Get in Touch</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ BRANDS ============ -->
+<main class="page" id="page-brands">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">The Portfolio</div>
+      <h1 class="h-display" style="margin-top:24px">Fourteen concepts.<br>Six experiences.</h1>
+      <p>From the pinnacle of Chinese fine dining to the original brown sugar boba, every brand is distinct, yet aligned by craft, consistency, and cultural respect.</p>
+    </div>
+  </section>
+
+  <div class="light">
+  <div class="wrap">
+
+    <!-- FINE DINING -->
+    <section class="tier-section" id="tier-fine">
+      <div class="tier-head"><h3>Fine Dining</h3><span>The Pinnacle</span></div>
+      <div class="brand-row">
+        <div class="brand-glyph">頤<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Summer Palace <span style="font-weight:400;font-size:20px">by Le Palais</span></h3>
+          <div class="tagline">The Pinnacle of Chinese Fine Dining</div>
+          <div class="badges"><span class="badge hot">Coming 2026 · Abu Dhabi</span><span class="badge">3 Michelin Stars · 8 Consecutive Years</span><span class="badge">Founded 2009</span></div>
+          <p>The highest expression of Chinese fine dining within the group. Inspired by Le Palais, Taiwan's three Michelin star restaurant for eight consecutive years (2016–2025), Summer Palace brings refined tradition to life through calm precision, elegance, and timeless craft.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Signature Dishes</h5>
+          <ul><li>Peking Duck</li><li>Double Boiled Heritage Soups</li><li>Cantonese Dim Sum</li></ul>
+          <h5>Location</h5>
+          <ul><li>Louvre Residences, Saadiyat Grove, Abu Dhabi (Coming Soon)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREMIUM CASUAL -->
+    <section class="tier-section" id="tier-premium">
+      <div class="tier-head"><h3>Premium Casual</h3><span>Licensed</span></div>
+
+      <div class="brand-row">
+        <div class="brand-glyph">鼎<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Din Tai Fung Bluewaters</h3>
+          <div class="tagline">An Elevated Expression of a Global Icon</div>
+          <div class="badges"><span class="badge">Premium Casual Flagship</span><span class="badge">Exclusive Dishes</span></div>
+          <p>The region's elevated Din Tai Fung experience at Ain Dubai, Bluewaters Island, featuring exclusive dishes and an elevated beverage expression found nowhere else in the UAE.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Location</h5>
+          <ul><li>Ain Dubai, Bluewaters Island</li></ul>
+        </div>
+      </div>
+
+      <div class="brand-row">
+        <div class="brand-glyph">角<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Gyu-Kaku Bistro &amp; Grill</h3>
+          <div class="tagline">Luxury on the Grill</div>
+          <div class="badges"><span class="badge hot">Coming 2026 · Dubai</span><span class="badge">Founded 1996 · Japan</span><span class="badge">740+ Locations Worldwide</span></div>
+          <p>From Japan to the world, Gyu-Kaku Bistro elevates yakiniku with premium meats, precision grilling, and a dining experience that takes flavour seriously.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Signature Dishes</h5>
+          <ul><li>Gyu-Kaku Karubi</li><li>Garlic Hito</li><li>King Karubi</li></ul>
+          <h5>Locations</h5>
+          <ul><li>Mall of the Emirates (Coming Soon)</li><li>Palm Jumeirah Mall</li></ul>
+        </div>
+      </div>
+
+      <div class="brand-row">
+        <div class="brand-glyph">漢<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Han Shi Fu</h3>
+          <div class="tagline">Asian Heritage. Gastro-Pub Edge.</div>
+          <div class="badges"><span class="badge">Founded 2018</span><span class="badge hot">Moving to JLT</span></div>
+          <p>Han Shi Fu captures the energy of Asia's great cities, where street culture, late nights, and bold flavours come together. A modern, lively dining experience shaped by culture, music, and movement.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Signature Dishes</h5>
+          <ul><li>Golden Kimchi</li><li>Szechuan Spicy Noodle</li><li>Dessert Bao</li></ul>
+          <h5>Locations</h5>
+          <ul><li>Aloft Hotel, Deira City Centre</li><li>Cluster A, JLT (Coming Soon)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASUAL DINING -->
+    <section class="tier-section" id="tier-casual">
+      <div class="tier-head"><h3>Casual Dining</h3><span>Trusted Icons</span></div>
+
+      <div class="brand-row">
+        <div class="brand-glyph">鼎<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Din Tai Fung</h3>
+          <div class="tagline">A Global Icon of Precision, Craft, and Consistency</div>
+          <div class="badges"><span class="badge">Founded 1958 · Taiwan</span><span class="badge">170+ Locations · 15+ Countries</span><span class="badge hot">5 Michelin Star Recognitions</span></div>
+          <p>Din Tai Fung began in Taiwan as a small cooking oil shop and rose to global acclaim by mastering the art of xiao long bao. A symbol of precision, discipline, and quiet mastery, trusted across cultures. Stewarded in the UAE by Chinese Palace Group.</p>
+        </div>
+        <div class="brand-side">
+          <h5>UAE Locations</h5>
+          <ul><li>The Dubai Mall</li><li>Mall of the Emirates</li><li>Dubai Festival City Mall</li><li>Dubai Hills Mall</li></ul>
+          <button class="loc-toggle" onclick="toggleLoc(this)">View all 8 locations +</button>
+          <div class="loc-list"><ul><li>Galleria Mall, Al Maryah Island</li><li>Palm Jumeirah Mall</li><li>City Centre Al Zahia</li><li>Yas Mall (Coming Soon)</li></ul></div>
+        </div>
+      </div>
+
+      <div class="brand-row">
+        <div class="brand-glyph">牛<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Gyu-Kaku Japanese BBQ</h3>
+          <div class="tagline">Interactive Yakiniku, Grilled at the Table</div>
+          <div class="badges"><span class="badge">Gyu-Kaku Family</span></div>
+          <p>Authentic Japanese barbecue in a refined, social setting, inviting guests to grill premium cuts and signature marinades at the table.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Location</h5>
+          <ul><li>Palm Jumeirah Mall</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAST CASUAL -->
+    <section class="tier-section" id="tier-fast">
+      <div class="tier-head"><h3>Fast Casual</h3><span>Built Your Way</span></div>
+      <div class="brand-row">
+        <div class="brand-glyph">竹<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Bamboo Bistro</h3>
+          <div class="tagline">Modern Asian Comfort, Built Your Way</div>
+          <div class="badges"><span class="badge">Founded 2026 · UAE</span><span class="badge hot">The Match-Box</span></div>
+          <p>Built around the Match-Box: guests choose their base, pick their main, and add their sides to create their perfect box. Bold favourites from China, Japan, Korea, Thailand, and Vietnam together, fresh and flavourful.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Signature Dishes</h5>
+          <ul><li>Match-Box</li><li>Truffle Ramen</li><li>Malaysian Laksa</li><li>L.A. Beef Pho</li></ul>
+          <h5>Locations</h5>
+          <ul><li>Al Jimi Mall</li><li>Al Khail Avenue Mall, Dubai (Coming Soon)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK SERVICE -->
+    <section class="tier-section" id="tier-qsr">
+      <div class="tier-head"><h3>Quick Service</h3><span>Everyday Favourites</span></div>
+
+      <div class="brand-row">
+        <div class="brand-glyph">宮<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Chinese Palace</h3>
+          <div class="tagline">45 Years of Authentic Chinese Dining</div>
+          <div class="badges"><span class="badge hot">Since 1980</span><span class="badge">11 Locations</span></div>
+          <p>A trusted name in authentic Chinese dining in the UAE, built on timeless recipes, warm hospitality, and consistent quality. Classic favourites made with care, from comforting stir fries to bold regional flavours.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Signature Dishes</h5>
+          <ul><li>Sweet and Sour Chicken</li><li>Broccoli Beef</li><li>Stir-Fried Noodles</li></ul>
+          <button class="loc-toggle" onclick="toggleLoc(this)">View all 11 locations +</button>
+          <div class="loc-list"><ul><li>The Dubai Mall</li><li>Mall of the Emirates</li><li>Dubai Festival City Mall</li><li>Reem Mall</li><li>Mirdif City Centre</li><li>Ibn Battuta Mall</li><li>Palm Jumeirah Mall</li><li>Burjuman Mall</li><li>Al Ghurair Centre</li><li>Arabian Mall</li><li>Silicon Central Mall</li></ul></div>
+        </div>
+      </div>
+
+      <div class="brand-row">
+        <div class="brand-glyph">熊<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Panda Chinese</h3>
+          <div class="tagline">A Contemporary Take on Chinese Favorites</div>
+          <div class="badges"><span class="badge">Founded 1995</span><span class="badge">10 Locations</span></div>
+          <p>Bold Chinese favourites made for guests who want big flavour, quick service, and consistent quality. Well loved classics served in a fresh, modern style, easy to enjoy anytime.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Signature Dishes</h5>
+          <ul><li>Mongolian Beef</li><li>Beef Noodle Soup</li><li>Orange Chicken</li></ul>
+          <button class="loc-toggle" onclick="toggleLoc(this)">View all 10 locations +</button>
+          <div class="loc-list"><ul><li>The Dubai Mall</li><li>Yas Mall</li><li>Dubai Hills Mall</li><li>The Galleria Mall</li><li>City Centre Al Zahia</li><li>Deira City Centre</li><li>Marina Mall</li><li>Dubai Outlet Mall</li><li>Ajman Mall</li><li>Sharjah City Centre</li></ul></div>
+        </div>
+      </div>
+
+      <div class="brand-row">
+        <div class="brand-glyph">旨<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Umami</h3>
+          <div class="tagline">Your Everyday Destination for Japanese Flavor</div>
+          <div class="badges"><span class="badge">Established 2011</span><span class="badge">10 Locations</span></div>
+          <p>Comforting Japanese favourites for everyday dining. From ramen and bento to sushi and donburi, reliable Japanese flavour made easy to enjoy, satisfying, accessible, and always on point.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Signature Dishes</h5>
+          <ul><li>Chili Garlic Ramen</li><li>Grilled Salmon Bento</li><li>Shrimp Tempura Roll</li></ul>
+          <button class="loc-toggle" onclick="toggleLoc(this)">View all 11 locations +</button>
+          <div class="loc-list"><ul><li>The Dubai Mall</li><li>Mall of the Emirates</li><li>Yas Mall</li><li>Dubai Festival City Mall</li><li>Ibn Battuta Mall</li><li>The Galleria Mall</li><li>Deira City Centre</li><li>Burjuman Mall</li><li>Mirdif City Centre</li><li>City Centre Al Zahia</li><li>Palm Jumeirah Mall</li></ul></div>
+        </div>
+      </div>
+
+      <div class="brand-row">
+        <div class="brand-glyph">韓<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Koryo</h3>
+          <div class="tagline">Your Go-To Korean Favorites</div>
+          <div class="badges"><span class="badge">Since 2013</span><span class="badge">2 Locations</span></div>
+          <p>Bold Korean taste for daily meals, with balanced flavours, reliable quality, and satisfying comfort. From Korean favourites to BBQ inspired classics, fast and flavourful, made for modern lifestyles.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Signature Dishes</h5>
+          <ul><li>Kalbi Beef Short Ribs</li><li>Bibimbap</li><li>Japchae</li></ul>
+          <h5>Locations</h5>
+          <ul><li>Burjuman Mall</li><li>Ibn Battuta Mall</li></ul>
+        </div>
+      </div>
+
+      <div class="brand-row">
+        <div class="brand-glyph">富<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Gyu Boss <span style="font-weight:400;font-size:20px">by Gyu-Kaku</span></h3>
+          <div class="tagline">Home of Japan's No. 1 Grilled Beef Bowls</div>
+          <div class="badges"><span class="badge">Launched 2024</span><span class="badge hot">Mount Fuji Beef Bowls</span></div>
+          <p>Bold Japanese grill flavours for modern on-the-go dining, built for big cravings and generous portions. Created by Gyu-Kaku, serving flame grilled beef and classic favourites in a simple, satisfying format.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Signature Dishes</h5>
+          <ul><li>Gyu Boss Bowl</li><li>Chicken Katsu Curry</li><li>Yakiniku Bento</li></ul>
+          <h5>Locations</h5>
+          <ul><li>Yas Mall</li><li>City Centre Al Zahia</li><li>Ibn Battuta Mall</li><li>The Dubai Mall (Coming Soon)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOBA -->
+    <section class="tier-section" id="tier-boba" style="padding-bottom:120px">
+      <div class="tier-head"><h3>Boba Tea Café</h3><span>Sweet Finish</span></div>
+      <div class="brand-row">
+        <div class="brand-glyph">虎<small>Logo</small></div>
+        <div class="brand-main">
+          <h3>Tiger Sugar</h3>
+          <div class="tagline">Home of the Original Brown Sugar Boba</div>
+          <div class="badges"><span class="badge">Born 2017 · Taiwan</span><span class="badge">UAE Since 2021</span><span class="badge">4 Locations</span></div>
+          <p>Known for handcrafted brown sugar syrup and iconic tiger stripes created through slow cooked caramelisation. Freshly made and beautifully layered, every cup is unapologetically indulgent.</p>
+        </div>
+        <div class="brand-side">
+          <h5>Signature Drinks</h5>
+          <ul><li>Black Sugar Pearl with Milk &amp; Cream Mousse</li><li>Matcha Latte with Cream Mousse</li><li>Tiger Strawberry Mochi with Cream Mousse</li></ul>
+          <h5>Locations</h5>
+          <ul><li>Yas Mall</li><li>Deira City Centre</li><li>The Galleria Mall</li><li>Palm Jumeirah Mall</li></ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  </div>
+</main>
+
+<!-- ============ ABOUT ============ -->
+<main class="page" id="page-about">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Our Story</div>
+      <h1 class="h-display" style="margin-top:24px">Rooted in Dubai,<br>built over time.</h1>
+      <p>Founded in Dubai in 1980, Chinese Palace Group began as the city's first Chinese banquet restaurant at Al Ghurair Shopping Centre and has since played a defining role in shaping the UAE's modern dining landscape.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:40px">
+    <div class="wrap founder">
+      <div class="founder-portrait" style="aspect-ratio:4/3"><b>1980</b><span>Photo · the original Chinese Palace dining hall</span></div>
+      <div>
+        <div class="eyebrow">A Custodian of Experiences</div>
+        <p style="margin-top:24px;font-size:16px;color:var(--cream-dim)">From the legacy of Chinese Palace Restaurant to the long-term stewardship of Din Tai Fung in the UAE, alongside homegrown concepts such as Han Shi Fu and Bamboo Bistro, the group has grown through excellence, consistency, and cultural understanding.</p>
+        <p style="margin-top:18px;font-size:16px;color:var(--cream-dim)">Today, Chinese Palace Group operates 14 active concepts across over 60 locations in fine dining, premium casual, and everyday dining, occupying a rare and differentiated position in the hospitality industry.</p>
+        <p style="margin-top:18px;font-size:16px;color:var(--cream-dim)">Our focus is not rapid expansion, but creating hospitality experiences that remain relevant, trusted, and commercially sound over time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Milestones</div>
+          <h2 class="h-display" style="margin-top:18px">Four and a half decades of firsts.</h2>
+        </div>
+        <p>No other group in the region can tell this story.</p>
+      </div>
+      <div class="timeline">
+        <div class="t-item"><b>1980</b><span class="t-zh">創業</span><h4>The First Table</h4><p>Dubai's first Chinese banquet restaurant opens at Al Ghurair Shopping Centre.</p></div>
+        <div class="t-item"><b>1992</b><span class="t-zh">擴展</span><h4>Chinese Palace QSR</h4><p>The quick service chain begins, bringing authentic Chinese cuisine to the malls of the UAE.</p></div>
+        <div class="t-item"><b>1995</b><span class="t-zh">熊貓</span><h4>Panda Chinese</h4><p>A contemporary take on Chinese favourites opens at Deira City Centre.</p></div>
+        <div class="t-item"><b>2010</b><span class="t-zh">傳承</span><h4>A New Generation</h4><p>Simon Han takes leadership, beginning the transformation into a multi brand group.</p></div>
+        <div class="t-item"><b>2011</b><span class="t-zh">旨味</span><h4>Umami</h4><p>Everyday Japanese flavour joins the family.</p></div>
+        <div class="t-item"><b>2013</b><span class="t-zh">高麗</span><h4>Koryo</h4><p>Korean favourites arrive, from kalbi to bibimbap.</p></div>
+        <div class="t-item"><b>2018</b><span class="t-zh">漢食府</span><h4>Han Shi Fu</h4><p>Asian heritage with gastro-pub edge. Street culture, late nights, bold flavours.</p></div>
+        <div class="t-item"><b>2021</b><span class="t-zh">虎堂</span><h4>Tiger Sugar</h4><p>The original brown sugar boba enters the UAE.</p></div>
+        <div class="t-item"><b>2024</b><span class="t-zh">牛富</span><h4>Gyu Boss</h4><p>Japan's No. 1 grilled beef bowls launch in the region.</p></div>
+        <div class="t-item"><b>2026</b><span class="t-zh">頤宮</span><h4>Summer Palace &amp; Gyu-Kaku Bistro</h4><p>Fine dining by Le Palais on Saadiyat; luxury yakiniku in Dubai. The next chapter begins.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--ink-2)">
+    <div class="wrap founder">
+      <div class="founder-portrait"><b>SH</b><span>Portrait photography</span></div>
+      <div>
+        <div class="eyebrow">Owner &amp; Chief Executive Officer</div>
+        <h2 class="h-display" style="margin-top:18px;font-size:clamp(34px,4vw,52px)">Simon Han</h2>
+        <p style="margin-top:22px;color:var(--cream-dim);font-size:15.5px">Leading Chinese Palace Group since 2010, Simon Han has transformed a single cuisine legacy business into a diversified, multi brand hospitality group. He introduced Summer Palace, Din Tai Fung, Gyu-Kaku (Colowide), and Tiger Sugar to the Middle East, while developing homegrown brands including Han Shi Fu, Bamboo Bistro, Umami, and Koryo.</p>
+        <p style="margin-top:18px;color:var(--cream-dim);font-size:15.5px">Educated in hospitality and business, with formal culinary training from Le Cordon Bleu and an MBA from Pepperdine University, his leadership is grounded in discipline, integrity, and a long-term vision: building a group that is solid, humble, and enduring, creating value for guests, partners, and people alike.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ CAREERS ============ -->
+<main class="page" id="page-careers">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Careers</div>
+      <h1 class="h-display" style="margin-top:24px">Grow with a group built to endure</h1>
+      <p>From kitchens and front of house to head office, join a family business that has been shaping the UAE's dining culture since 1980.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Why CPG</div>
+        <h2 class="h-display" style="font-size:clamp(30px,3.4vw,44px);margin-top:18px">Fourteen concepts. Endless paths.</h2>
+        <p style="color:var(--cream-dim);margin-top:20px;max-width:46ch">Train under master chefs, open new stores across the Emirates, or build international brands at head office. We promote from within and grow careers across every tier, from quick service to fine dining.</p>
+        <div class="craft-list">
+          <div><b>一</b><span>Structured training across six dining tiers and five cuisines</span></div>
+          <div><b>二</b><span>Career mobility between brands, from QSR to Michelin heritage fine dining</span></div>
+          <div><b>三</b><span>New openings every year, including Summer Palace and Gyu-Kaku Bistro in 2026</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">Open Roles</div>
+        <div class="role"><div><h4>Opening Team · Summer Palace</h4><span>Abu Dhabi · Fine Dining</span></div><span class="go">→</span></div>
+        <div class="role"><div><h4>Opening Team · Gyu-Kaku Bistro &amp; Grill</h4><span>Dubai · Premium Casual</span></div><span class="go">→</span></div>
+        <div class="role"><div><h4>Restaurant Managers</h4><span>UAE Wide · Multiple Brands</span></div><span class="go">→</span></div>
+        <div class="role"><div><h4>Commis &amp; Line Chefs</h4><span>UAE Wide · All Cuisines</span></div><span class="go">→</span></div>
+        <div class="role"><div><h4>Head Office Positions</h4><span>JLT, Dubai · Marketing, Finance, HR</span></div><span class="go">→</span></div>
+        <div style="margin-top:34px"><button class="btn btn-solid" onclick="go('contact')">Apply Now</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ CONTACT ============ -->
+<main class="page" id="page-contact">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">A Shared Future</div>
+      <h1 class="h-display" style="margin-top:24px">Let's shape something meaningful together</h1>
+      <p>Partnerships, leasing, careers or press. One form reaches the right team.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap split">
+      <div>
+        <div class="field"><label>I am contacting about</label>
+          <select><option>Partnership &amp; Licensing</option><option>Landlord &amp; Leasing</option><option>Careers</option><option>Press &amp; Media</option><option>General Enquiry</option></select>
+        </div>
+        <div class="field"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input type="email" placeholder="name@company.com"></div>
+        <div class="field"><label>Message</label><textarea rows="5" placeholder="Tell us a little about your enquiry"></textarea></div>
+        <button class="btn btn-solid" style="margin-top:6px">Send Message</button>
+      </div>
+      <div>
+        <div class="contact-line"><b>Head Office</b><span>Mazaya Business Avenue, Office 2801, JLT, Dubai</span></div>
+        <div class="contact-line"><b>Partnerships</b><span>lay.chang@chinesepalacegroup.com</span></div>
+        <div class="contact-line"><b>Careers</b><span>careers@chinesepalacegroup.com</span></div>
+        <div class="contact-line"><b>Press</b><span>media@chinesepalacegroup.com</span></div>
+        <div class="contact-line"><b>Follow</b><span>Instagram · LinkedIn · Facebook</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="nav-logo" style="margin-bottom:20px">
+          <div class="nav-seal">宮</div>
+          <div class="nav-wordmark"><b>Chinese Palace Group</b><span>Est. 1980 · Dubai</span></div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);max-width:36ch">A custodian of experiences. Building places people return to, time and again.</p>
+      </div>
+      <div>
+        <h5>Group</h5>
+        <ul>
+          <li><a onclick="go('about')">Our Story</a></li>
+          <li><a onclick="go('brands')">Brands</a></li>
+          <li><a onclick="go('careers')">Careers</a></li>
+          <li><a onclick="go('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Dining</h5>
+        <ul>
+          <li><a onclick="go('brands','fine')">Summer Palace</a></li>
+          <li><a onclick="go('brands','casual')">Din Tai Fung</a></li>
+          <li><a onclick="go('brands','premium')">Gyu-Kaku</a></li>
+          <li><a onclick="go('brands','premium')">Han Shi Fu</a></li>
+          <li><a onclick="go('brands','fast')">Bamboo Bistro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Everyday</h5>
+        <ul>
+          <li><a onclick="go('brands','qsr')">Chinese Palace</a></li>
+          <li><a onclick="go('brands','qsr')">Panda Chinese</a></li>
+          <li><a onclick="go('brands','qsr')">Umami</a></li>
+          <li><a onclick="go('brands','qsr')">Koryo</a></li>
+          <li><a onclick="go('brands','qsr')">Gyu Boss</a></li>
+          <li><a onclick="go('brands','boba')">Tiger Sugar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 Chinese Palace Group</span>
+      <span>A Shared Vision of Contemporary Hospitality</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function go(p, anchor){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.page===p));
+  document.getElementById('nav').classList.remove('open');
+  if(anchor){
+    const t=document.getElementById('tier-'+anchor);
+    if(t){setTimeout(()=>t.scrollIntoView({behavior:'instant',block:'start'}),30);return;}
+  }
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('.loc-toggle').forEach(b=>b.dataset.label=b.textContent);
+function toggleLoc(btn){
+  const open=btn.nextElementSibling.classList.toggle('open');
+  btn.textContent=open?'Show fewer −':btn.dataset.label;
+}
+</script>
+</body>
+</html>
